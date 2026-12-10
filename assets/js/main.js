@@ -167,7 +167,6 @@ function renderLayout() {
       <div>
         <a href="index.html" class="logo light"><span class="logo-mark">${tireSVG()}</span><span>TIREONE<b>.AZ</b></span></a>
         <p class="muted">${t("f_about")}</p>
-        <div class="socials"><a href="#">f</a><a href="#">in</a><a href="#">ig</a><a href="#">yt</a></div>
       </div>
       <div>
         <h4>${t("f_cat")}</h4>
@@ -180,7 +179,6 @@ function renderLayout() {
         <h4>${t("f_comp")}</h4>
         <a href="xidmetler.html">${t("f_services")}</a>
         <a href="xidmetler.html#kredit">${t("f_credit")}</a>
-        <a href="elaqe.html">${t("f_branches")}</a>
         <a href="elaqe.html">${t("f_contact")}</a>
       </div>
       <div>
@@ -531,10 +529,82 @@ function initForms() {
   $$("form.demo-form").forEach(f => f.onsubmit = e => { e.preventDefault(); f.reset(); toast(t("toast_sent")); });
 }
 
+/* ========== Yeni il əhval-ruhiyyəsi ========== */
+// Yalnız 1 dekabr – 15 yanvar arasında görünür, sonra özü sönür
+function isNewYearSeason(d = new Date()) {
+  const m = d.getMonth(), day = d.getDate();
+  return m === 11 || (m === 0 && day <= 15);
+}
+
+function initNewYear() {
+  if (!isNewYearSeason()) return;
+  document.body.classList.add("ny");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Təbrik zolağı (bağlana bilər; bu mövsüm üçün yadda saxlanır)
+  const now = new Date();
+  const seasonKey = "tireone_ny_hide_" + (now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear());
+  const header = $("#header");
+  if (header && !localStorage.getItem(seasonKey)) {
+    const bar = document.createElement("div");
+    bar.className = "ny-bar";
+    bar.innerHTML = `<div class="container ny-bar-in"><span>${t("ny_greet")}</span>
+      <button type="button" class="ny-close" aria-label="${t("ny_close")}">✕</button></div>`;
+    header.prepend(bar);
+    $(".ny-close", bar).onclick = () => { localStorage.setItem(seasonKey, "1"); bar.remove(); };
+  }
+
+  // Header-in altından asılan işıqlı gərlənd
+  const hdr = $(".header");
+  if (hdr) {
+    const g = document.createElement("div");
+    g.className = "ny-garland"; g.setAttribute("aria-hidden", "true");
+    hdr.appendChild(g);
+  }
+
+  // Hero və səhifə başlığında yüngül qar
+  if (calm) return;
+  $$(".hero, .page-head").forEach(host => {
+    const c = document.createElement("canvas");
+    c.className = "ny-snow"; c.setAttribute("aria-hidden", "true");
+    host.appendChild(c);
+    const ctx = c.getContext("2d");
+    let w = 0, h = 0, flakes = [];
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = host.clientWidth; h = host.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, w / 14));
+      flakes = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.2,
+        s: .3 + Math.random() * .8, drift: Math.random() * Math.PI * 2, o: .35 + Math.random() * .5
+      }));
+    };
+    resize();
+    addEventListener("resize", resize);
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
+    const step = () => {
+      if (visible && !document.hidden) {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.s; f.drift += .01; f.x += Math.sin(f.drift) * .35;
+          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.fill();
+        }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 /* ========== Başlat ========== */
 document.addEventListener("DOMContentLoaded", () => {
   renderLayout();
   applyI18n();
   initForms();
   ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, contact: initContact }[document.body.dataset.page] || (() => {}))();
+  initNewYear();
 });

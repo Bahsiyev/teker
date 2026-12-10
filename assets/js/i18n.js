@@ -9,7 +9,7 @@ const I18N = {
     nav_home: "Ana səhifə", nav_shop: "Təkərlər", nav_suv: "SUV təkərləri", nav_winter: "Qış təkərləri", nav_services: "Xidmətlər", nav_contact: "Əlaqə",
     f_about: "Azərbaycanda orijinal təkərlərin rəsmi satışı, quraşdırılması və balansı. Bütün təkərlərə zəmanət.",
     f_cat: "Kataloq", f_summer: "Yay təkərləri", f_winter: "Qış təkərləri", f_all: "Universal təkərlər", f_truck: "Yük təkərləri",
-    f_comp: "Şirkət", f_services: "Xidmətlər", f_credit: "Kreditlə alış", f_branches: "Filiallar", f_contact: "Əlaqə", f_contact_h: "Əlaqə",
+    f_comp: "Şirkət", f_services: "Xidmətlər", f_credit: "Kreditlə alış", f_contact: "Əlaqə", f_contact_h: "Əlaqə",
     copy: "Bütün hüquqlar qorunur.",
     s1_kicker: "🔥 Yay kampaniyası", s1_title: '4 təkər al —<br>quraşdırma <span style="color:#ff4d57">pulsuz!</span>', s1_desc: "Dünya brendlərinin orijinal təkərləri, rəsmi zəmanət və Bakı daxili pulsuz çatdırılma.", s1_btn: "Yay təkərlərinə bax →",
     s2_kicker: "❄️ Qışa hazırlıq", s2_title: "Qış təkərlərində<br>20%-dək endirim", s2_desc: "Buzlu və qarlı yollarda maksimal tutuş. Michelin, Continental, Lassa və daha çoxu.", s2_btn: "Qış təkərləri →",
@@ -76,6 +76,7 @@ const I18N = {
     br1_name: "Mərkəzi filial", br_hq: "Baş mərkəz", br1_addr: "Səbail rayonu, Badamdar şossesi 111",
     chip_sales: "Satış", chip_mount: "Quraşdırma", chip_align: "3D Razval",
     origin_Türkiyə: "Türkiyə", origin_Fransa: "Fransa", origin_Yaponiya: "Yaponiya", origin_Almaniya: "Almaniya", origin_İtaliya: "İtaliya", origin_ABŞ: "ABŞ", origin_Koreya: "Koreya",
+    ny_greet: "🎄 Yeni iliniz mübarək! Yollarınız həmişə açıq və təhlükəsiz olsun ✨", ny_close: "Bağla",
     ct_selected: "Seçilmiş filial", ct_open_map: "Google Maps-da aç →", ct_map_title: "Filial xəritəsi"
   },
   ru: {
@@ -85,7 +86,7 @@ const I18N = {
     nav_home: "Главная", nav_shop: "Шины", nav_suv: "Шины SUV", nav_winter: "Зимние шины", nav_services: "Услуги", nav_contact: "Контакты",
     f_about: "Официальная продажа, установка и балансировка оригинальных шин в Азербайджане. Гарантия на все шины.",
     f_cat: "Каталог", f_summer: "Летние шины", f_winter: "Зимние шины", f_all: "Всесезонные шины", f_truck: "Грузовые шины",
-    f_comp: "Компания", f_services: "Услуги", f_credit: "В рассрочку", f_branches: "Филиалы", f_contact: "Контакты", f_contact_h: "Контакты",
+    f_comp: "Компания", f_services: "Услуги", f_credit: "В рассрочку", f_contact: "Контакты", f_contact_h: "Контакты",
     copy: "Все права защищены.",
     s1_kicker: "🔥 Летняя акция", s1_title: 'Купи 4 шины —<br>установка <span style="color:#ff4d57">бесплатно!</span>', s1_desc: "Оригинальные шины мировых брендов, официальная гарантия и бесплатная доставка по Баку.", s1_btn: "Летние шины →",
     s2_kicker: "❄️ Подготовка к зиме", s2_title: "Скидки до 20%<br>на зимние шины", s2_desc: "Максимальное сцепление на льду и снегу. Michelin, Continental, Lassa и другие.", s2_btn: "Зимние шины →",
@@ -145,6 +146,7 @@ const I18N = {
     br1_name: "Центральный филиал", br_hq: "Головной офис", br1_addr: "Сабаильский район, Бадамдарское шоссе 111",
     chip_sales: "Продажа", chip_mount: "Монтаж", chip_align: "3D развал",
     origin_Türkiyə: "Турция", origin_Fransa: "Франция", origin_Yaponiya: "Япония", origin_Almaniya: "Германия", origin_İtaliya: "Италия", origin_ABŞ: "США", origin_Koreya: "Корея",
+    ny_greet: "🎄 С Новым годом! Пусть ваши дороги будут лёгкими и безопасными ✨", ny_close: "Закрыть",
     ct_selected: "Выбранный филиал", ct_open_map: "Открыть в Google Maps →", ct_map_title: "Карта филиала"
   },
   en: {
@@ -154,7 +156,7 @@ const I18N = {
     nav_home: "Home", nav_shop: "Tires", nav_suv: "SUV Tires", nav_winter: "Winter Tires", nav_services: "Services", nav_contact: "Contact",
     f_about: "Official sales, mounting and balancing of original tires in Azerbaijan. Full warranty on all tires.",
     f_cat: "Catalog", f_summer: "Summer tires", f_winter: "Winter tires", f_all: "All-season tires", f_truck: "Light truck tires",
-    f_comp: "Company", f_services: "Services", f_credit: "Installments", f_branches: "Branches", f_contact: "Contact", f_contact_h: "Contact",
+    f_comp: "Company", f_services: "Services", f_credit: "Installments", f_contact: "Contact", f_contact_h: "Contact",
     copy: "All rights reserved.",
     s1_kicker: "🔥 Summer campaign", s1_title: 'Buy 4 tires —<br>mounting <span style="color:#ff4d57">free!</span>', s1_desc: "Original tires from world brands, official warranty and free delivery across Baku.", s1_btn: "Shop summer tires →",
     s2_kicker: "❄️ Winter ready", s2_title: "Up to 20% off<br>winter tires", s2_desc: "Maximum grip on icy and snowy roads. Michelin, Continental, Lassa and more.", s2_btn: "Winter tires →",
@@ -214,6 +216,7 @@ const I18N = {
     br1_name: "Main branch", br_hq: "Headquarters", br1_addr: "Sabail district, Badamdar highway 111",
     chip_sales: "Sales", chip_mount: "Mounting", chip_align: "3D alignment",
     origin_Türkiyə: "Turkey", origin_Fransa: "France", origin_Yaponiya: "Japan", origin_Almaniya: "Germany", origin_İtaliya: "Italy", origin_ABŞ: "USA", origin_Koreya: "South Korea",
+    ny_greet: "🎄 Happy New Year! Wishing you safe and smooth roads ✨", ny_close: "Close",
     ct_selected: "Selected branch", ct_open_map: "Open in Google Maps →", ct_map_title: "Branch map"
   }
 };
