@@ -338,14 +338,15 @@ function initHome() {
   $("#brands").innerHTML = uniq(PRODUCTS.map(p => p.brand))
     .map(b => `<a href="mehsullar.html?brand=${encodeURIComponent(b)}" class="brand-chip" title="${b}" aria-label="${b}">${brandLogoSVG(b)}</a>`).join("");
 
-  // Məhsullar (2 sıra, hər birində sağa ox)
+  // Məhsullar (2 sıra, hər birində sola və sağa ox)
   const disc = PRODUCTS.filter(p => p.old);
   const rows = [disc.filter((_, i) => i % 2 === 0), disc.filter((_, i) => i % 2 === 1)];
   const pop = $("#popular");
   pop.innerHTML = rows.map((_, r) => `
     <div class="pop-row">
+      <button type="button" class="pop-prev" data-r="${r}" data-d="-1" aria-label="${t("aria_prev")}">‹</button>
       <div class="grid" id="popGrid${r}"></div>
-      <button type="button" class="pop-next" data-r="${r}" aria-label="${t("aria_next")}">›</button>
+      <button type="button" class="pop-next" data-r="${r}" data-d="1" aria-label="${t("aria_next")}">›</button>
     </div>`).join("");
   const offs = [0, 0];
   const drawRow = r => {
@@ -354,9 +355,9 @@ function initHome() {
     $(`#popGrid${r}`).innerHTML = items.map(productCard).join("");
   };
   rows.forEach((_, r) => drawRow(r));
-  $$(".pop-next", pop).forEach(btn => btn.onclick = () => {
-    const r = +btn.dataset.r;
-    offs[r] = (offs[r] + 1) % rows[r].length;
+  $$(".pop-prev, .pop-next", pop).forEach(btn => btn.onclick = () => {
+    const r = +btn.dataset.r, n = rows[r].length;
+    offs[r] = (offs[r] + +btn.dataset.d + n) % n;
     drawRow(r);
   });
 }
