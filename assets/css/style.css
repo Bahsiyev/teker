@@ -80,7 +80,7 @@ button,input,select,textarea{font:inherit}
 .slide h1{font-size:50px;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
 .slide p{color:#cbd5e1;font-size:18px;margin-bottom:26px;max-width:520px}
 .hero-tire{width:340px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-.hero-tire img{width:100%;height:auto;border-radius:16px}
+.hero-tire img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;border:3px solid rgba(255,255,255,.14)}
 .sl-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
 .sl-arrow:hover{background:var(--red)}
 .sl-prev{left:16px}.sl-next{right:16px}

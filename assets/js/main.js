@@ -293,7 +293,7 @@ function initHome() {
   $(".sl-prev").onclick = () => go(cur - 1);
   $(".sl-next").onclick = () => go(cur + 1);
   go(0); setInterval(() => go(cur + 1), 6000);
-  $$(".slide .hero-tire").forEach((el, i) => el.innerHTML = `<img src="assets/img/hero-${i + 1}.svg" alt="" width="400" height="400">`);
+  $$(".slide .hero-tire").forEach((el, i) => el.innerHTML = `<img src="assets/img/hero-${i + 1}.jpg" alt="" width="800" height="800" loading="${i ? "lazy" : "eager"}">`);
 
   // Axtarış tabları
   $$(".tab").forEach(t => t.onclick = () => {
