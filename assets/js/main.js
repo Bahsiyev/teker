@@ -186,6 +186,8 @@ function renderLayout() {
       <div>
         <h4>${t("f_contact_h")}</h4>
         <p>📱 +994 55 222 17 72</p>
+        <p>📱 +994 70 222 17 72</p>
+        <p>📱 +994 50 889 89 00</p>
         <p>✉️ info@tireone.az</p>
         <p>${t("addr")}</p>
       </div>
