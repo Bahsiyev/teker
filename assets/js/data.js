@@ -1,0 +1,36 @@
+// Nümunə məhsul məlumatları (backend olmadığı üçün statik)
+const PRODUCTS = [
+  { id: 1, brand: "Lassa", model: "Driveways", w: 205, p: 55, d: 16, season: "yay", type: "minik", price: 145, old: 165, li: "91V", origin: "Türkiyə", stock: 24, color: "#e30613" },
+  { id: 2, brand: "Lassa", model: "Snoways 4", w: 195, p: 65, d: 15, season: "qış", type: "minik", price: 128, old: null, li: "91T", origin: "Türkiyə", stock: 16, color: "#0ea5e9" },
+  { id: 3, brand: "Michelin", model: "Primacy 4+", w: 225, p: 45, d: 17, season: "yay", type: "minik", price: 265, old: 289, li: "94W", origin: "Fransa", stock: 8, color: "#1d4ed8" },
+  { id: 4, brand: "Michelin", model: "Pilot Alpin 5", w: 235, p: 55, d: 18, season: "qış", type: "suv", price: 340, old: null, li: "104H", origin: "Fransa", stock: 4, color: "#1d4ed8" },
+  { id: 5, brand: "Bridgestone", model: "Turanza 6", w: 215, p: 60, d: 16, season: "yay", type: "minik", price: 198, old: 220, li: "95V", origin: "Yaponiya", stock: 12, color: "#dc2626" },
+  { id: 6, brand: "Bridgestone", model: "Dueler A/T 002", w: 265, p: 65, d: 17, season: "universal", type: "suv", price: 310, old: null, li: "112T", origin: "Yaponiya", stock: 6, color: "#dc2626" },
+  { id: 7, brand: "Continental", model: "PremiumContact 7", w: 225, p: 50, d: 17, season: "yay", type: "minik", price: 245, old: 260, li: "98Y", origin: "Almaniya", stock: 10, color: "#f59e0b" },
+  { id: 8, brand: "Continental", model: "WinterContact TS 870", w: 205, p: 55, d: 16, season: "qış", type: "minik", price: 215, old: null, li: "91H", origin: "Almaniya", stock: 14, color: "#f59e0b" },
+  { id: 9, brand: "Pirelli", model: "P Zero", w: 245, p: 40, d: 19, season: "yay", type: "minik", price: 395, old: 430, li: "98Y", origin: "İtaliya", stock: 5, color: "#facc15" },
+  { id: 10, brand: "Pirelli", model: "Scorpion Verde All Season", w: 235, p: 60, d: 18, season: "universal", type: "suv", price: 320, old: null, li: "107V", origin: "İtaliya", stock: 7, color: "#facc15" },
+  { id: 11, brand: "Goodyear", model: "EfficientGrip Performance 2", w: 195, p: 65, d: 15, season: "yay", type: "minik", price: 152, old: null, li: "91H", origin: "ABŞ", stock: 20, color: "#2563eb" },
+  { id: 12, brand: "Goodyear", model: "Vector 4Seasons Gen-3", w: 215, p: 55, d: 17, season: "universal", type: "minik", price: 230, old: 249, li: "98W", origin: "ABŞ", stock: 9, color: "#2563eb" },
+  { id: 13, brand: "Hankook", model: "Ventus Prime 4", w: 205, p: 55, d: 16, season: "yay", type: "minik", price: 138, old: 150, li: "91V", origin: "Koreya", stock: 30, color: "#f97316" },
+  { id: 14, brand: "Hankook", model: "Dynapro HP2", w: 265, p: 60, d: 18, season: "yay", type: "suv", price: 285, old: null, li: "110H", origin: "Koreya", stock: 6, color: "#f97316" },
+  { id: 15, brand: "Yokohama", model: "BluEarth-GT AE51", w: 215, p: 60, d: 16, season: "yay", type: "minik", price: 172, old: null, li: "99V", origin: "Yaponiya", stock: 11, color: "#64748b" },
+  { id: 16, brand: "Lassa", model: "Competus H/P 2", w: 235, p: 65, d: 17, season: "yay", type: "suv", price: 210, old: 235, li: "108V", origin: "Türkiyə", stock: 13, color: "#e30613" },
+  { id: 17, brand: "Lassa", model: "Multiways-C", w: 215, p: 65, d: 16, season: "universal", type: "yuk", price: 185, old: null, li: "109/107T", origin: "Türkiyə", stock: 18, color: "#e30613" },
+  { id: 18, brand: "Continental", model: "VanContact Ultra", w: 225, p: 70, d: 15, season: "yay", type: "yuk", price: 240, old: null, li: "112/110S", origin: "Almaniya", stock: 0, color: "#f59e0b" },
+  { id: 19, brand: "Michelin", model: "CrossClimate 2", w: 215, p: 55, d: 17, season: "universal", type: "minik", price: 278, old: 305, li: "98W", origin: "Fransa", stock: 10, color: "#1d4ed8" },
+  { id: 20, brand: "Bridgestone", model: "Blizzak LM005", w: 205, p: 55, d: 16, season: "qış", type: "minik", price: 212, old: 235, li: "91H", origin: "Yaponiya", stock: 14, color: "#dc2626" },
+  { id: 21, brand: "Hankook", model: "Winter i*cept RS3", w: 195, p: 65, d: 15, season: "qış", type: "minik", price: 134, old: null, li: "91T", origin: "Koreya", stock: 22, color: "#f97316" },
+  { id: 22, brand: "Yokohama", model: "Geolandar A/T G015", w: 235, p: 60, d: 18, season: "universal", type: "suv", price: 275, old: 299, li: "107H", origin: "Yaponiya", stock: 8, color: "#64748b" },
+  { id: 23, brand: "Pirelli", model: "Scorpion Winter", w: 255, p: 50, d: 19, season: "qış", type: "suv", price: 420, old: 455, li: "107V", origin: "İtaliya", stock: 6, color: "#facc15" },
+  { id: 24, brand: "Goodyear", model: "Eagle F1 Asymmetric 6", w: 245, p: 45, d: 18, season: "yay", type: "minik", price: 295, old: null, li: "100Y", origin: "ABŞ", stock: 9, color: "#2563eb" },
+  { id: 25, brand: "Lassa", model: "Greenways", w: 185, p: 65, d: 15, season: "yay", type: "minik", price: 112, old: 125, li: "88H", origin: "Türkiyə", stock: 28, color: "#e30613" },
+  { id: 26, brand: "Continental", model: "AllSeasonContact 2", w: 225, p: 55, d: 18, season: "universal", type: "suv", price: 290, old: null, li: "102V", origin: "Almaniya", stock: 11, color: "#f59e0b" },
+  { id: 27, brand: "Michelin", model: "Pilot Sport 5", w: 275, p: 45, d: 21, season: "yay", type: "suv", price: 510, old: 549, li: "110Y", origin: "Fransa", stock: 4, color: "#1d4ed8" },
+  { id: 28, brand: "Hankook", model: "Kinergy Eco 2", w: 205, p: 60, d: 16, season: "yay", type: "minik", price: 142, old: null, li: "92H", origin: "Koreya", stock: 19, color: "#f97316" },
+  { id: 29, brand: "Yokohama", model: "iceGUARD iG60", w: 215, p: 55, d: 18, season: "qış", type: "suv", price: 268, old: 290, li: "99Q", origin: "Yaponiya", stock: 7, color: "#64748b" },
+  { id: 30, brand: "Bridgestone", model: "Duravis R660", w: 215, p: 65, d: 16, season: "yay", type: "yuk", price: 225, old: null, li: "109/107T", origin: "Yaponiya", stock: 15, color: "#dc2626" },
+];
+
+const SEASON_LABEL = { "yay": "Yay", "qış": "Qış", "universal": "Universal" };
+const TYPE_LABEL = { "minik": "Minik", "suv": "SUV / 4x4", "yuk": "Yüngül yük" };

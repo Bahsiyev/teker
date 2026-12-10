@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tireone.az — Orijinal təkərlərin satışı</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<div id="header"></div>
+<section class="hero">
+  <div class="slide s1">
+    <div class="container slide-in">
+      <div><span class="kicker" data-i18n="s1_kicker">🔥 Yay kampaniyası</span>
+        <h1 data-i18n-html="s1_title">4 təkər al —<br>quraşdırma <span style="color:#ff4d57">pulsuz!</span></h1>
+        <p data-i18n="s1_desc">Dünya brendlərinin orijinal təkərləri, rəsmi zəmanət və Bakı daxili pulsuz çatdırılma.</p>
+        <a href="mehsullar.html?season=yay" class="btn" data-i18n="s1_btn">Yay təkərlərinə bax →</a></div>
+      <div class="hero-tire"></div>
+    </div>
+  </div>
+  <div class="slide s2">
+    <div class="container slide-in">
+      <div><span class="kicker" data-i18n="s2_kicker">❄️ Qışa hazırlıq</span>
+        <h1 data-i18n-html="s2_title">Qış təkərlərində<br>20%-dək endirim</h1>
+        <p data-i18n="s2_desc">Buzlu və qarlı yollarda maksimal tutuş. Michelin, Continental, Lassa və daha çoxu.</p>
+        <a href="mehsullar.html?season=qış" class="btn" data-i18n="s2_btn">Qış təkərləri →</a></div>
+      <div class="hero-tire"></div>
+    </div>
+  </div>
+  <div class="slide s3">
+    <div class="container slide-in">
+      <div><span class="kicker" data-i18n="s3_kicker">💳 0% taksit</span>
+        <h1 data-i18n-html="s3_title">6 ay faizsiz<br>hissə-hissə ödə</h1>
+        <p data-i18n="s3_desc">Bütün bank kartları ilə 0% faizlə taksit. İlkin ödəniş yoxdur.</p>
+        <a href="xidmetler.html#kredit" class="btn" data-i18n="s3_btn">Ətraflı →</a></div>
+      <div class="hero-tire"></div>
+    </div>
+  </div>
+  <button class="sl-arrow sl-prev" aria-label="Əvvəlki">‹</button>
+  <button class="sl-arrow sl-next" aria-label="Növbəti">›</button>
+  <div class="dots"></div>
+</section>
+
+<section class="finder">
+  <div class="container">
+    <div class="finder-box finder-v2">
+      <div class="finder-modes">
+        <button type="button" class="tab active" data-tab="tSize" data-i18n="tab_param">🛞 Parametrə görə</button>
+        <button type="button" class="tab" data-tab="tCar" data-i18n="tab_car">🚗 Avtomobilə görə</button>
+      </div>
+      <div class="tab-pane active" id="tSize">
+        <form id="bySize" action="mehsullar.html" class="finder-row finder-v2-row">
+          <select name="w"></select>
+          <select name="p"></select>
+          <select name="d"></select>
+          <input type="hidden" name="season" id="finderSeason" value="">
+          <div class="season-picks" role="group" aria-label="Mövsüm">
+            <button type="button" class="sp-btn" data-season="yay"><span class="sp-ic">☀️</span><span data-i18n="season_yay">Yay</span></button>
+            <button type="button" class="sp-btn" data-season="qış"><span class="sp-ic">❄️</span><span data-i18n="season_qis">Qış</span></button>
+            <button type="button" class="sp-btn" data-season="universal"><span class="sp-ic">🌦️</span><span data-i18n="season_all">4 fəsil</span></button>
+          </div>
+          <button class="btn finder-submit" data-i18n-html="btn_search">axtarış 🔍</button>
+        </form>
+        <div class="size-hint" data-i18n-html="size_hint">💡 Ölçünü təkərin yan hissəsində tapa bilərsiniz: <code>205</code>/<code>55</code> R<code>16</code> = En / Hündürlük / Diametr</div>
+      </div>
+      <div class="tab-pane" id="tCar">
+        <form id="byCar" class="finder-row three">
+          <select id="carMake"></select>
+          <select id="carModel"><option value="" data-i18n="opt_model">Model</option></select>
+          <button class="btn finder-submit" data-i18n-html="btn_search">axtarış 🔍</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2 data-i18n="adv_title">Üstünlüklərimiz</h2></div>
+    <div class="features features-v2">
+      <div class="feature-card">
+        <div class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><path d="M12 2l2.4 2.4 3.4-.3 1 3.2 2.9 1.7-1.1 3.2 1.1 3.2-2.9 1.7-1 3.2-3.4-.3L12 22l-2.4-2.4-3.4.3-1-3.2-2.9-1.7 1.1-3.2L2.3 9l2.9-1.7 1-3.2 3.4.3z"/></svg></div>
+        <h3 data-i18n="adv1_t">Orijinal məhsullar</h3>
+        <p data-i18n="adv1_d">Avtomobilinizin istehsalçısına uyğun orijinal təkər marka və modelləri yalnız bizdə!</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h3 data-i18n="adv2_t">Sürətli və Etibarlı Çatdırılma</h3>
+        <p data-i18n="adv2_d">Sürətli, təhlükəsiz və zəmanətli xidmətlə vaxtınıza dəyər veririk.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <h3 data-i18n="adv3_t">Rəsmi Zəmanət</h3>
+        <p data-i18n="adv3_d">Yolda rahat olun — biz keyfiyyətə zəmanət veririk!</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg></div>
+        <h3 data-i18n="adv4_t">Rahat ödəniş üsulu</h3>
+        <p data-i18n="adv4_d">Büdcənizə uyğun təkər almaq və 0% taksitlə ödəmək çox asandır!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><h2 data-i18n="cats_title">Kateqoriyalar</h2></div>
+    <div class="cats">
+      <a href="mehsullar.html?season=yay" class="cat summer"><span class="emoji">☀️</span><h3 data-i18n="cat_summer_t">Yay təkərləri</h3><span data-i18n="cat_summer_d">+7°C-dən yuxarı temperatur üçün</span></a>
+      <a href="mehsullar.html?season=qış" class="cat winter"><span class="emoji">❄️</span><h3 data-i18n="cat_winter_t">Qış təkərləri</h3><span data-i18n="cat_winter_d">Qar və buz üçün xüsusi protektor</span></a>
+      <a href="mehsullar.html?season=universal" class="cat all"><span class="emoji">🌦️</span><h3 data-i18n="cat_all_t">Universal təkərlər</h3><span data-i18n="cat_all_d">Bütün mövsümlər üçün</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><h2 data-i18n="popular_title">Endirimli təkərlər</h2><a href="mehsullar.html" class="link-more" data-i18n="view_all">Hamısına bax →</a></div>
+    <div class="pop-rows" id="popular"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="promo">
+      <div><h2 data-i18n="promo_t">Təkər seçməkdə çətinlik çəkirsiniz?</h2><p data-i18n="promo_d">Mütəxəssisimiz avtomobilinizə uyğun təkəri pulsuz seçsin.</p></div>
+      <a href="https://wa.me/994501234567" class="btn btn-light" data-i18n="promo_btn">💬 WhatsApp ilə yaz</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><h2 data-i18n="brands_title">Brendlər</h2></div>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+<div id="footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
