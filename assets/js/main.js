@@ -9,7 +9,7 @@ const uniq = arr => [...new Set(arr)].sort((a, b) => (a > b ? 1 : -1));
 const LANG = localStorage.getItem("tireone_lang") || "az";
 const I18N = {
   az: {
-    addr: "📍 Bakı, Heydər Əliyev pr. 125",
+    addr: "📍 Bakı, Səbail rayonu, Badamdar şossesi 111",
     hours: "🕘 B.e – Ş: 09:00 – 19:00",
     search_ph: "Marka, model və ya ölçü (məs. 205/55 R16)",
     nav_home: "Ana səhifə", nav_shop: "Təkərlər", nav_suv: "SUV təkərləri", nav_winter: "Qış təkərləri", nav_services: "Xidmətlər", nav_contact: "Əlaqə",
@@ -36,7 +36,7 @@ const I18N = {
     brands_title: "Brendlər"
   },
   ru: {
-    addr: "📍 Баку, пр. Гейдара Алиева 125",
+    addr: "📍 Баку, Сабаильский район, Бадамдарское шоссе 111",
     hours: "🕘 Пн – Сб: 09:00 – 19:00",
     search_ph: "Бренд, модель или размер (напр. 205/55 R16)",
     nav_home: "Главная", nav_shop: "Шины", nav_suv: "Шины SUV", nav_winter: "Зимние шины", nav_services: "Услуги", nav_contact: "Контакты",
@@ -63,7 +63,7 @@ const I18N = {
     brands_title: "Бренды"
   },
   en: {
-    addr: "📍 Baku, Heydar Aliyev Ave 125",
+    addr: "📍 Baku, Sabail district, Badamdar highway 111",
     hours: "🕘 Mon – Sat: 09:00 – 19:00",
     search_ph: "Brand, model or size (e.g. 205/55 R16)",
     nav_home: "Home", nav_shop: "Tires", nav_suv: "SUV Tires", nav_winter: "Winter Tires", nav_services: "Services", nav_contact: "Contact",
@@ -221,7 +221,7 @@ function renderLayout() {
     <div class="container topbar-in">
       <span>${t("addr")}</span>
       <span>${t("hours")}</span>
-      <a href="tel:+994501234567">📞 *1234 | +994 50 123 45 67</a>
+      <a href="tel:+994552221772">📞 +994 55 222 17 72</a>
       <div class="lang-switch" role="group" aria-label="Language">
         ${["az", "ru", "en"].map(l => `<button type="button" class="lang-btn ${LANG === l ? "active" : ""}" data-lang="${l}">${l.toUpperCase()}</button>`).join("")}
       </div>
@@ -238,7 +238,7 @@ function renderLayout() {
         <button aria-label="Axtar">🔍</button>
       </form>
       <div class="header-actions">
-        <a href="https://wa.me/994501234567" class="hbtn wa" title="WhatsApp" aria-label="WhatsApp">${waSVG}</a>
+        <a href="https://wa.me/994552221772" class="hbtn wa" title="WhatsApp" aria-label="WhatsApp">${waSVG}</a>
         <a href="sebet.html" class="hbtn cart" title="Səbət">🛒<span class="cart-count">0</span></a>
         <button class="hbtn burger" aria-label="Menyu">☰</button>
       </div>
@@ -274,8 +274,7 @@ function renderLayout() {
       </div>
       <div>
         <h4>${t("f_contact_h")}</h4>
-        <p>📞 *1234</p>
-        <p>📱 +994 50 123 45 67</p>
+        <p>📱 +994 55 222 17 72</p>
         <p>✉️ info@tireone.az</p>
         <p>${t("addr")}</p>
       </div>
@@ -494,7 +493,7 @@ function initProduct() {
       <div class="pd-buy">
         <div class="qty"><button data-d="-1">−</button><input id="qty" value="1" inputmode="numeric"><button data-d="1">+</button></div>
         <button class="btn" id="addBtn">🛒 Səbətə at</button>
-        <a class="btn btn-outline" href="https://wa.me/994501234567?text=${encodeURIComponent(`Salam, ${p.brand} ${p.model} ${sizeStr(p)} haqqında məlumat istəyirəm`)}">💬 WhatsApp sifariş</a>
+        <a class="btn btn-outline" href="https://wa.me/994552221772?text=${encodeURIComponent(`Salam, ${p.brand} ${p.model} ${sizeStr(p)} haqqında məlumat istəyirəm`)}">💬 WhatsApp sifariş</a>
       </div>
       <ul class="pd-perks">
         <li>✅ Pulsuz quraşdırma və balans (4 ədəd alışda)</li>
