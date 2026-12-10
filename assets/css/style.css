@@ -147,6 +147,11 @@ select:focus,input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 
 /* Brands */
 .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.brands-section{padding:48px 0 56px}
+.brand-slider{position:relative;--per:5}
+.bs-viewport{overflow:hidden;padding:8px 4px;margin:-8px -4px}
+.bs-track{display:flex;column-gap:14px;will-change:transform}
+.bs-track .brand-chip{flex:0 0 calc((100% - 14px * (var(--per) - 1)) / var(--per))}
 .brand-chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:center;min-height:78px;transition:.2s}
 .brand-chip svg{width:100%;max-width:190px;height:44px;transition:transform .2s}
 .brand-chip:hover{border-color:var(--red);box-shadow:var(--shadow);transform:translateY(-2px)}
@@ -344,9 +349,7 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
 /* Yeni il (yalnız body.ny olanda) */
 .ny-bar{background:linear-gradient(90deg,#7f1d1d,var(--red) 50%,#7f1d1d);color:#fff;font-size:13.5px;font-weight:600;position:relative;overflow:hidden}
 .ny-bar::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.5px);background-size:22px 22px;opacity:.35;pointer-events:none}
-.ny-bar-in{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 44px;text-align:center}
-.ny-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:11px;cursor:pointer;transition:background .2s}
-.ny-close:hover{background:rgba(255,255,255,.35)}
+.ny-bar-in{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 20px;text-align:center}
 .ny-garland{position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;z-index:1;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16'%3E%3Cpath d='M0 2 Q30 14 60 2' fill='none' stroke='%23555' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/60px 16px repeat-x}
 .ny-garland::before,.ny-garland::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;animation:ny-twinkle 2.4s ease-in-out infinite}
@@ -356,7 +359,7 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
 .ny .page-head{position:relative;overflow:hidden}
 .ny-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 @media (prefers-reduced-motion:reduce){.ny-garland::before,.ny-garland::after{animation:none}}
-@media (max-width:520px){.ny-bar{font-size:12.5px}.ny-bar-in{padding:7px 40px 7px 14px}}
+@media (max-width:520px){.ny-bar{font-size:12.5px}.ny-bar-in{padding:7px 14px}}
 
 /* Toast */
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--dark);color:#fff;padding:12px 22px;border-radius:30px;font-weight:600;z-index:999;transition:.3s;box-shadow:var(--shadow)}
@@ -373,6 +376,7 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
   .slide h1{font-size:38px}
   .hero-tire{width:260px}
   .contact-quick{grid-template-columns:repeat(2,1fr)}
+  .brand-slider{--per:4}
   .contact-main{grid-template-columns:1fr}
 }
 @media (max-width:860px){
@@ -390,6 +394,7 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
   .sl-arrow{display:none}
   .grid{grid-template-columns:repeat(2,1fr)}
   .brands{grid-template-columns:repeat(2,1fr)}
+  .brand-slider{--per:3}
   .cats,.services,.two-col{grid-template-columns:1fr}
   .shop{grid-template-columns:1fr}
   .sidebar{display:none;position:static}
@@ -416,5 +421,6 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
   .cmc-bar{padding:16px 18px}
   .cmc-frame{height:280px}
   .brands{gap:10px}
+  .brand-slider{--per:2}
   .brand-chip{padding:12px 10px;min-height:64px}
 }

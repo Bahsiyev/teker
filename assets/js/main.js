@@ -347,9 +347,8 @@ function initHome() {
     location.href = `mehsullar.html?w=${w}&p=${p}&d=${d}`;
   };
 
-  // Markalar
-  $("#brands").innerHTML = uniq(PRODUCTS.map(p => p.brand))
-    .map(b => `<a href="mehsullar.html?brand=${encodeURIComponent(b)}" class="brand-chip" title="${b}" aria-label="${b}">${brandLogoSVG(b)}</a>`).join("");
+  // Markalar — oxlu və öz-özünə sürüşən slayder
+  initBrandSlider();
 
   // Məhsullar (2 sıra, hər birində sola və sağa ox)
   const disc = PRODUCTS.filter(p => p.old);
@@ -373,6 +372,59 @@ function initHome() {
     offs[r] = (offs[r] + +btn.dataset.d + n) % n;
     drawRow(r);
   });
+}
+
+/* Brend slayderi: sonsuz dövr, oxlar, avtomatik sürüşmə (üzərinə gələndə dayanır) */
+function initBrandSlider() {
+  const track = $("#brands"), slider = $(".brand-slider");
+  if (!track || !slider) return;
+  const brands = uniq(PRODUCTS.map(p => p.brand));
+  const n = brands.length;
+  const chip = (b, clone) => `<a href="mehsullar.html?brand=${encodeURIComponent(b)}" class="brand-chip" title="${b}" aria-label="${b}"${clone ? ' tabindex="-1" aria-hidden="true"' : ""}>${brandLogoSVG(b)}</a>`;
+  // Əvvəl və sonda bir dəst surət: sonsuz dövr üçün
+  track.innerHTML = [...brands.map(b => chip(b, true)), ...brands.map(b => chip(b, false)), ...brands.map(b => chip(b, true))].join("");
+
+  let idx = n, busy = false;
+  const stepW = () => {
+    const first = track.children[0];
+    return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+  };
+  const place = (animate) => {
+    track.style.transition = animate ? "transform .55s cubic-bezier(.2,.7,.2,1)" : "none";
+    track.style.transform = `translateX(${-idx * stepW()}px)`;
+  };
+  // Animasiya bitəndə surətdən əsl dəstə səssizcə qayıdırıq.
+  // transitionend gəlməsə (səhifə arxa fondadırsa və s.) ehtiyat taymer işə düşür.
+  let settleTimer = null;
+  const settle = () => {
+    clearTimeout(settleTimer);
+    if (!busy) return;
+    if (idx >= 2 * n) idx -= n;
+    if (idx < n) idx += n;
+    place(false);
+    busy = false;
+  };
+  const go = dir => {
+    if (busy) settle();
+    busy = true; idx += dir; place(true);
+    settleTimer = setTimeout(settle, 650);
+  };
+  track.addEventListener("transitionend", e => { if (e.target === track) settle(); });
+  $(".bs-prev", slider).onclick = () => { go(-1); restart(); };
+  $(".bs-next", slider).onclick = () => { go(1); restart(); };
+  addEventListener("resize", () => { settle(); place(false); });
+  place(false);
+
+  // Avtomatik sürüşmə
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null, paused = false;
+  const start = () => { if (!calm) timer = setInterval(() => { if (!paused && !document.hidden) go(1); }, 2800); };
+  const restart = () => { clearInterval(timer); start(); };
+  slider.addEventListener("mouseenter", () => { paused = true; });
+  slider.addEventListener("mouseleave", () => { paused = false; });
+  slider.addEventListener("focusin", () => { paused = true; });
+  slider.addEventListener("focusout", () => { paused = false; });
+  start();
 }
 
 /* ========== Kataloq ========== */
@@ -556,17 +608,13 @@ function initNewYear() {
   document.body.classList.add("ny");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Təbrik zolağı (bağlana bilər; bu mövsüm üçün yadda saxlanır)
-  const now = new Date();
-  const seasonKey = "tireone_ny_hide_" + (now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear());
+  // Təbrik zolağı (həmişə görünür, bağlanmır)
   const header = $("#header");
-  if (header && !localStorage.getItem(seasonKey)) {
+  if (header) {
     const bar = document.createElement("div");
     bar.className = "ny-bar";
-    bar.innerHTML = `<div class="container ny-bar-in"><span>${t("ny_greet")}</span>
-      <button type="button" class="ny-close" aria-label="${t("ny_close")}">✕</button></div>`;
+    bar.innerHTML = `<div class="container ny-bar-in"><span>${t("ny_greet")}</span></div>`;
     header.prepend(bar);
-    $(".ny-close", bar).onclick = () => { localStorage.setItem(seasonKey, "1"); bar.remove(); };
   }
 
   // Header-in altından asılan işıqlı gərlənd

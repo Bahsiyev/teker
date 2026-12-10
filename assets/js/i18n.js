@@ -76,7 +76,7 @@ const I18N = {
     br1_name: "Mərkəzi filial", br_hq: "Baş mərkəz", br1_addr: "Səbail rayonu, Badamdar şossesi 111",
     chip_sales: "Satış", chip_mount: "Quraşdırma", chip_align: "3D Razval",
     origin_Türkiyə: "Türkiyə", origin_Fransa: "Fransa", origin_Yaponiya: "Yaponiya", origin_Almaniya: "Almaniya", origin_İtaliya: "İtaliya", origin_ABŞ: "ABŞ", origin_Koreya: "Koreya",
-    ny_greet: "🎄 Yeni iliniz mübarək! Yollarınız həmişə açıq və təhlükəsiz olsun ✨", ny_close: "Bağla",
+    ny_greet: "🎄 Yeni iliniz mübarək! Yollarınız həmişə açıq və təhlükəsiz olsun ✨",
     ct_selected: "Seçilmiş filial", ct_open_map: "Google Maps-da aç →", ct_map_title: "Filial xəritəsi"
   },
   ru: {
@@ -146,7 +146,7 @@ const I18N = {
     br1_name: "Центральный филиал", br_hq: "Головной офис", br1_addr: "Сабаильский район, Бадамдарское шоссе 111",
     chip_sales: "Продажа", chip_mount: "Монтаж", chip_align: "3D развал",
     origin_Türkiyə: "Турция", origin_Fransa: "Франция", origin_Yaponiya: "Япония", origin_Almaniya: "Германия", origin_İtaliya: "Италия", origin_ABŞ: "США", origin_Koreya: "Корея",
-    ny_greet: "🎄 С Новым годом! Пусть ваши дороги будут лёгкими и безопасными ✨", ny_close: "Закрыть",
+    ny_greet: "🎄 С Новым годом! Пусть ваши дороги будут лёгкими и безопасными ✨",
     ct_selected: "Выбранный филиал", ct_open_map: "Открыть в Google Maps →", ct_map_title: "Карта филиала"
   },
   en: {
@@ -216,7 +216,7 @@ const I18N = {
     br1_name: "Main branch", br_hq: "Headquarters", br1_addr: "Sabail district, Badamdar highway 111",
     chip_sales: "Sales", chip_mount: "Mounting", chip_align: "3D alignment",
     origin_Türkiyə: "Turkey", origin_Fransa: "France", origin_Yaponiya: "Japan", origin_Almaniya: "Germany", origin_İtaliya: "Italy", origin_ABŞ: "USA", origin_Koreya: "South Korea",
-    ny_greet: "🎄 Happy New Year! Wishing you safe and smooth roads ✨", ny_close: "Close",
+    ny_greet: "🎄 Happy New Year! Wishing you safe and smooth roads ✨",
     ct_selected: "Selected branch", ct_open_map: "Open in Google Maps →", ct_map_title: "Branch map"
   }
 };
