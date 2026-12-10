@@ -131,7 +131,7 @@ function renderLayout() {
   <div class="topbar">
     <div class="container topbar-in">
       <span>${t("addr")}</span>
-      <span>${t("hours")}</span>
+      <span id="clock" style="font-variant-numeric:tabular-nums"></span>
       <a href="tel:+994552221772">📞 +994 55 222 17 72</a>
       <div class="lang-switch" role="group" aria-label="Language">
         ${["az", "ru", "en"].map(l => `<button type="button" class="lang-btn ${LANG === l ? "active" : ""}" data-lang="${l}">${l.toUpperCase()}</button>`).join("")}
@@ -201,6 +201,34 @@ function renderLayout() {
   });
   $(".burger").addEventListener("click", () => $(".nav").classList.toggle("open"));
   Cart.updateBadge();
+  startClock();
+}
+
+/* Topbar-da canlı tarix və saat (Bakı vaxtı ilə, seçilmiş dildə) */
+function startClock() {
+  const el = $("#clock");
+  if (!el) return;
+  // Ay və gün adları əl ilə verilir: bəzi brauzerlərdə az-AZ lokalı yoxdur ("M12" kimi çıxır)
+  const NAMES = {
+    az: { m: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+          d: ["Bazar", "Bazar ertəsi", "Çərşənbə axşamı", "Çərşənbə", "Cümə axşamı", "Cümə", "Şənbə"] },
+    ru: { m: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+          d: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"] },
+    en: { m: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] }
+  };
+  const N = NAMES[LANG] || NAMES.az;
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Baku", year: "numeric", month: "numeric", day: "numeric", weekday: "short",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  });
+  const WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const tick = () => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+    el.textContent = `🕘 ${N.d[WD[p.weekday]]}, ${+p.day} ${N.m[p.month - 1]} ${p.year} · ${p.hour}:${p.minute}:${p.second}`;
+  };
+  tick();
+  setInterval(tick, 1000);
 }
 
 /* ========== Məhsul kartı ========== */
