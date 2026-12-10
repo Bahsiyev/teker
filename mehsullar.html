@@ -3,36 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Təkərlər — Tireone.az</title>
+<title data-i18n="title_shop">Təkərlər — Tireone.az</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="shop">
 <div id="header"></div>
-<div class="page-head"><div class="container"><div class="crumbs"><a href="index.html">Ana səhifə</a> / Təkərlər</div><h1>Təkərlər kataloqu</h1></div></div>
+<div class="page-head"><div class="container"><div class="crumbs"><a href="index.html" data-i18n="nav_home">Ana səhifə</a> / <span data-i18n="nav_shop">Təkərlər</span></div><h1 data-i18n="shop_h1">Təkərlər kataloqu</h1></div></div>
 <div class="container shop">
   <aside class="sidebar">
     <form id="filters">
-      <div class="f-group"><h4>Axtarış</h4><input name="q" placeholder="Marka, model, ölçü..."></div>
-      <div class="f-group"><h4>Ölçü</h4><div class="f-sizes"><select name="w"></select><select name="p"></select><select name="d"></select></div></div>
-      <div class="f-group"><h4>Mövsüm</h4><div id="fSeason"></div></div>
-      <div class="f-group"><h4>Brend</h4><div id="fBrand"></div></div>
-      <div class="f-group"><h4>Avtomobil növü</h4><div id="fType"></div></div>
-      <div class="f-group"><h4>Maks. qiymət: <span id="maxOut"></span></h4><input type="range" name="max" min="100" step="5"></div>
-      <div class="f-group"><label class="chk"><input type="checkbox" name="stock" value="1"> Yalnız stokda olanlar</label></div>
-      <button type="button" class="btn btn-outline btn-block" onclick="resetFilters()">Filtrləri sıfırla</button>
+      <div class="f-group"><h4 data-i18n="f_search">Axtarış</h4><input name="q" placeholder="Marka, model, ölçü..." data-i18n-ph="f_search_ph" data-i18n-aria="f_search"></div>
+      <div class="f-group"><h4 data-i18n="f_size">Ölçü</h4><div class="f-sizes"><select name="w" data-i18n-aria="opt_w"></select><select name="p" data-i18n-aria="opt_p"></select><select name="d" data-i18n-aria="opt_d"></select></div></div>
+      <div class="f-group"><h4 data-i18n="f_season">Mövsüm</h4><div id="fSeason"></div></div>
+      <div class="f-group"><h4 data-i18n="f_brand">Brend</h4><div id="fBrand"></div></div>
+      <div class="f-group"><h4 data-i18n="f_type">Avtomobil növü</h4><div id="fType"></div></div>
+      <div class="f-group"><h4><span data-i18n="f_max">Maks. qiymət:</span> <span id="maxOut"></span></h4><input type="range" name="max" min="100" step="5" data-i18n-aria="f_max"></div>
+      <div class="f-group"><label class="chk"><input type="checkbox" name="stock" value="1"> <span data-i18n="f_stock">Yalnız stokda olanlar</span></label></div>
+      <button type="button" class="btn btn-outline btn-block" onclick="resetFilters()" data-i18n="f_reset">Filtrləri sıfırla</button>
     </form>
   </aside>
   <div>
     <div class="toolbar">
-      <button class="btn btn-sm" id="filterToggle">⚙️ Filtrlər</button>
-      <span><b id="count">0</b> məhsul tapıldı</span>
-      <select id="sort"><option value="">Populyar</option><option value="asc">Ucuzdan bahaya</option><option value="desc">Bahadan ucuza</option><option value="name">Ada görə</option></select>
+      <button class="btn btn-sm" id="filterToggle" data-i18n="f_toggle">⚙️ Filtrlər</button>
+      <span><b id="count">0</b> <span data-i18n="found">məhsul tapıldı</span></span>
+      <select id="sort" data-i18n-aria="sort_pop"><option value="" data-i18n="sort_pop">Populyar</option><option value="asc" data-i18n="sort_asc">Ucuzdan bahaya</option><option value="desc" data-i18n="sort_desc">Bahadan ucuza</option><option value="name" data-i18n="sort_name">Ada görə</option></select>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </div>
 <div id="footer"></div>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

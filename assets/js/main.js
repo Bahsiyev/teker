@@ -5,98 +5,6 @@ const money = n => n.toLocaleString("az-AZ") + " ₼";
 const sizeStr = p => `${p.w}/${p.p} R${p.d}`;
 const uniq = arr => [...new Set(arr)].sort((a, b) => (a > b ? 1 : -1));
 
-/* ========== Çoxdillilik (AZ / RU / EN) ========== */
-const LANG = localStorage.getItem("tireone_lang") || "az";
-const I18N = {
-  az: {
-    addr: "📍 Bakı, Səbail rayonu, Badamdar şossesi 111",
-    hours: "🕘 B.e – Ş: 09:00 – 19:00",
-    search_ph: "Marka, model və ya ölçü (məs. 205/55 R16)",
-    nav_home: "Ana səhifə", nav_shop: "Təkərlər", nav_suv: "SUV təkərləri", nav_winter: "Qış təkərləri", nav_services: "Xidmətlər", nav_contact: "Əlaqə",
-    f_about: "Azərbaycanda orijinal təkərlərin rəsmi satışı, quraşdırılması və balansı. Bütün təkərlərə zəmanət.",
-    f_cat: "Kataloq", f_summer: "Yay təkərləri", f_winter: "Qış təkərləri", f_all: "Universal təkərlər", f_truck: "Yük təkərləri",
-    f_comp: "Şirkət", f_services: "Xidmətlər", f_credit: "Kreditlə alış", f_branches: "Filiallar", f_contact: "Əlaqə", f_contact_h: "Əlaqə",
-    copy: "Bütün hüquqlar qorunur.",
-    s1_kicker: "🔥 Yay kampaniyası", s1_title: '4 təkər al —<br>quraşdırma <span style="color:#ff4d57">pulsuz!</span>', s1_desc: "Dünya brendlərinin orijinal təkərləri, rəsmi zəmanət və Bakı daxili pulsuz çatdırılma.", s1_btn: "Yay təkərlərinə bax →",
-    s2_kicker: "❄️ Qışa hazırlıq", s2_title: "Qış təkərlərində<br>20%-dək endirim", s2_desc: "Buzlu və qarlı yollarda maksimal tutuş. Michelin, Continental, Lassa və daha çoxu.", s2_btn: "Qış təkərləri →",
-    s3_kicker: "💳 0% taksit", s3_title: "6 ay faizsiz<br>hissə-hissə ödə", s3_desc: "Bütün bank kartları ilə 0% faizlə taksit. İlkin ödəniş yoxdur.", s3_btn: "Ətraflı →",
-    tab_param: "🛞 Parametrə görə", tab_car: "🚗 Avtomobilə görə",
-    season_yay: "Yay", season_qis: "Qış", season_all: "4 fəsil", btn_search: "axtarış 🔍",
-    size_hint: "💡 Ölçünü təkərin yan hissəsində tapa bilərsiniz: <code>205</code>/<code>55</code> R<code>16</code> = En / Hündürlük / Diametr",
-    opt_w: "En", opt_p: "Hündürlük", opt_d: "Diametr", opt_make: "Marka", opt_model: "Model",
-    adv_title: "Üstünlüklərimiz",
-    adv1_t: "Orijinal məhsullar", adv1_d: "Avtomobilinizin istehsalçısına uyğun orijinal təkər marka və modelləri yalnız bizdə!",
-    adv2_t: "Sürətli və Etibarlı Çatdırılma", adv2_d: "Sürətli, təhlükəsiz və zəmanətli xidmətlə vaxtınıza dəyər veririk.",
-    adv3_t: "Rəsmi Zəmanət", adv3_d: "Yolda rahat olun — biz keyfiyyətə zəmanət veririk!",
-    adv4_t: "Rahat ödəniş üsulu", adv4_d: "Büdcənizə uyğun təkər almaq və 0% taksitlə ödəmək çox asandır!",
-    cats_title: "Kateqoriyalar", cat_summer_t: "Yay təkərləri", cat_summer_d: "+7°C-dən yuxarı temperatur üçün",
-    cat_winter_t: "Qış təkərləri", cat_winter_d: "Qar və buz üçün xüsusi protektor", cat_all_t: "Universal təkərlər", cat_all_d: "Bütün mövsümlər üçün",
-    popular_title: "Endirimli təkərlər", view_all: "Hamısına bax →",
-    promo_t: "Təkər seçməkdə çətinlik çəkirsiniz?", promo_d: "Mütəxəssisimiz avtomobilinizə uyğun təkəri pulsuz seçsin.", promo_btn: "💬 WhatsApp ilə yaz",
-    brands_title: "Brendlər"
-  },
-  ru: {
-    addr: "📍 Баку, Сабаильский район, Бадамдарское шоссе 111",
-    hours: "🕘 Пн – Сб: 09:00 – 19:00",
-    search_ph: "Бренд, модель или размер (напр. 205/55 R16)",
-    nav_home: "Главная", nav_shop: "Шины", nav_suv: "Шины SUV", nav_winter: "Зимние шины", nav_services: "Услуги", nav_contact: "Контакты",
-    f_about: "Официальная продажа, установка и балансировка оригинальных шин в Азербайджане. Гарантия на все шины.",
-    f_cat: "Каталог", f_summer: "Летние шины", f_winter: "Зимние шины", f_all: "Всесезонные шины", f_truck: "Грузовые шины",
-    f_comp: "Компания", f_services: "Услуги", f_credit: "В рассрочку", f_branches: "Филиалы", f_contact: "Контакты", f_contact_h: "Контакты",
-    copy: "Все права защищены.",
-    s1_kicker: "🔥 Летняя акция", s1_title: 'Купи 4 шины —<br>установка <span style="color:#ff4d57">бесплатно!</span>', s1_desc: "Оригинальные шины мировых брендов, официальная гарантия и бесплатная доставка по Баку.", s1_btn: "Летние шины →",
-    s2_kicker: "❄️ Подготовка к зиме", s2_title: "Скидки до 20%<br>на зимние шины", s2_desc: "Максимальное сцепление на льду и снегу. Michelin, Continental, Lassa и другие.", s2_btn: "Зимние шины →",
-    s3_kicker: "💳 0% рассрочка", s3_title: "6 месяцев без процентов<br>в рассрочку", s3_desc: "Рассрочка 0% по всем банковским картам. Без первоначального взноса.", s3_btn: "Подробнее →",
-    tab_param: "🛞 По параметрам", tab_car: "🚗 По автомобилю",
-    season_yay: "Лето", season_qis: "Зима", season_all: "4 сезона", btn_search: "поиск 🔍",
-    size_hint: "💡 Размер указан на боковине шины: <code>205</code>/<code>55</code> R<code>16</code> = Ширина / Профиль / Диаметр",
-    opt_w: "Ширина", opt_p: "Профиль", opt_d: "Диаметр", opt_make: "Марка", opt_model: "Модель",
-    adv_title: "Наши преимущества",
-    adv1_t: "Оригинальные товары", adv1_d: "Оригинальные марки и модели шин, подходящие для вашего автомобиля, только у нас!",
-    adv2_t: "Быстрая и надежная доставка", adv2_d: "Мы ценим ваше время благодаря быстрому, безопасному и гарантированному сервису.",
-    adv3_t: "Официальная гарантия", adv3_d: "Будьте спокойны в дороге — мы гарантируем качество!",
-    adv4_t: "Удобная оплата", adv4_d: "Подобрать шины по бюджету и оформить рассрочку 0% очень просто!",
-    cats_title: "Категории", cat_summer_t: "Летние шины", cat_summer_d: "Для температуры выше +7°C",
-    cat_winter_t: "Зимние шины", cat_winter_d: "Специальный протектор для снега и льда", cat_all_t: "Всесезонные шины", cat_all_d: "Для любого времени года",
-    popular_title: "Шины со скидкой", view_all: "Смотреть все →",
-    promo_t: "Затрудняетесь с выбором шин?", promo_d: "Наш специалист бесплатно подберет шины для вашего автомобиля.", promo_btn: "💬 Написать в WhatsApp",
-    brands_title: "Бренды"
-  },
-  en: {
-    addr: "📍 Baku, Sabail district, Badamdar highway 111",
-    hours: "🕘 Mon – Sat: 09:00 – 19:00",
-    search_ph: "Brand, model or size (e.g. 205/55 R16)",
-    nav_home: "Home", nav_shop: "Tires", nav_suv: "SUV Tires", nav_winter: "Winter Tires", nav_services: "Services", nav_contact: "Contact",
-    f_about: "Official sales, mounting and balancing of original tires in Azerbaijan. Full warranty on all tires.",
-    f_cat: "Catalog", f_summer: "Summer tires", f_winter: "Winter tires", f_all: "All-season tires", f_truck: "Light truck tires",
-    f_comp: "Company", f_services: "Services", f_credit: "Installments", f_branches: "Branches", f_contact: "Contact", f_contact_h: "Contact",
-    copy: "All rights reserved.",
-    s1_kicker: "🔥 Summer campaign", s1_title: 'Buy 4 tires —<br>mounting <span style="color:#ff4d57">free!</span>', s1_desc: "Original tires from world brands, official warranty and free delivery across Baku.", s1_btn: "Shop summer tires →",
-    s2_kicker: "❄️ Winter ready", s2_title: "Up to 20% off<br>winter tires", s2_desc: "Maximum grip on icy and snowy roads. Michelin, Continental, Lassa and more.", s2_btn: "Winter tires →",
-    s3_kicker: "💳 0% installment", s3_title: "6 months interest-free<br>installments", s3_desc: "0% installment with all bank cards. No down payment required.", s3_btn: "Learn more →",
-    tab_param: "🛞 By parameters", tab_car: "🚗 By vehicle",
-    season_yay: "Summer", season_qis: "Winter", season_all: "All-season", btn_search: "search 🔍",
-    size_hint: "💡 Find the size on the tire sidewall: <code>205</code>/<code>55</code> R<code>16</code> = Width / Profile / Diameter",
-    opt_w: "Width", opt_p: "Profile", opt_d: "Diameter", opt_make: "Make", opt_model: "Model",
-    adv_title: "Our Advantages",
-    adv1_t: "Original Products", adv1_d: "Original tire brands and models tailored to your vehicle manufacturer, only with us!",
-    adv2_t: "Fast & Reliable Delivery", adv2_d: "We value your time with fast, safe and guaranteed service.",
-    adv3_t: "Official Warranty", adv3_d: "Drive with peace of mind — we guarantee quality!",
-    adv4_t: "Easy Payment", adv4_d: "Buying tires for your budget with 0% installments is effortless!",
-    cats_title: "Categories", cat_summer_t: "Summer tires", cat_summer_d: "For temperatures above +7°C",
-    cat_winter_t: "Winter tires", cat_winter_d: "Special tread for snow and ice", cat_all_t: "All-season tires", cat_all_d: "For all seasons",
-    popular_title: "Discounted tires", view_all: "View all →",
-    promo_t: "Need help choosing tires?", promo_d: "Our specialist will recommend the right tire for your car for free.", promo_btn: "💬 Chat on WhatsApp",
-    brands_title: "Brands"
-  }
-};
-const t = k => (I18N[LANG] && I18N[LANG][k]) || I18N.az[k] || k;
-function applyI18n() {
-  document.documentElement.lang = LANG;
-  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-  $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-}
-
 /* Təkər şəkli (SVG) — real şəkil əvəzinə */
 function tireSVG(accent = "#e30613") {
   let treads = "";
@@ -181,6 +89,9 @@ const BRAND_LOGOS = {
     <text x="48" y="31" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="19.5" letter-spacing=".5" fill="#111">YOKOHAMA</text>
   </svg>`
 };
+const SEASON_KEY = { "yay": "sl_summer", "qış": "sl_winter", "universal": "sl_all" };
+const seasonLabel = s => t(SEASON_KEY[s]);
+const typeLabel = x => t("ty_" + x);
 const brandLogoSVG = b => BRAND_LOGOS[b] || `<span>${b}</span>`;
 
 /* ========== Səbət (localStorage) ========== */
@@ -190,7 +101,7 @@ const Cart = {
   add(id, qty = 1) {
     const c = Cart.get(); const item = c.find(i => i.id === id);
     item ? item.qty += qty : c.push({ id, qty });
-    Cart.save(c); toast("Səbətə əlavə olundu ✓");
+    Cart.save(c); toast(t("toast_added"));
   },
   set(id, qty) { let c = Cart.get(); c = qty <= 0 ? c.filter(i => i.id !== id) : c.map(i => i.id === id ? { ...i, qty } : i); Cart.save(c); },
   count() { return Cart.get().reduce((s, i) => s + i.qty, 0); },
@@ -235,12 +146,12 @@ function renderLayout() {
       </a>
       <form class="header-search" action="mehsullar.html">
         <input name="q" placeholder="${t("search_ph")}" />
-        <button aria-label="Axtar">🔍</button>
+        <button aria-label="${t("aria_search")}">🔍</button>
       </form>
       <div class="header-actions">
         <a href="https://wa.me/994552221772" class="hbtn wa" title="WhatsApp" aria-label="WhatsApp">${waSVG}</a>
-        <a href="sebet.html" class="hbtn cart" title="Səbət">🛒<span class="cart-count">0</span></a>
-        <button class="hbtn burger" aria-label="Menyu">☰</button>
+        <a href="sebet.html" class="hbtn cart" title="${t("cart_title")}" aria-label="${t("cart_title")}">🛒<span class="cart-count">0</span></a>
+        <button class="hbtn burger" aria-label="${t("aria_menu")}">☰</button>
       </div>
     </div>
     <nav class="nav">
@@ -297,7 +208,7 @@ function productCard(p) {
   <article class="card">
     <div class="card-badges">
       ${disc ? `<span class="badge red">-${disc}%</span>` : ""}
-      <span class="badge season-${p.season === "qış" ? "winter" : p.season === "yay" ? "summer" : "all"}">${seasonIcon(p.season)} ${SEASON_LABEL[p.season]}</span>
+      <span class="badge season-${p.season === "qış" ? "winter" : p.season === "yay" ? "summer" : "all"}">${seasonIcon(p.season)} ${seasonLabel(p.season)}</span>
     </div>
     <a href="mehsul.html?id=${p.id}" class="card-img">${tireImg(p)}</a>
     <div class="card-body">
@@ -305,12 +216,12 @@ function productCard(p) {
       <a href="mehsul.html?id=${p.id}" class="card-title">${p.model}</a>
       <div class="card-size">${sizeStr(p)} <small>${p.li}</small></div>
       <div class="card-meta">
-        <span>${TYPE_LABEL[p.type]}</span>
-        <span class="${p.stock ? "in" : "out"}">${p.stock ? "● Stokda var" : "● Sifarişlə"}</span>
+        <span>${typeLabel(p.type)}</span>
+        <span class="${p.stock ? "in" : "out"}">${p.stock ? t("in_stock") : t("on_order")}</span>
       </div>
       <div class="card-foot">
-        <div class="price">${p.old ? `<s>${money(p.old)}</s>` : ""}<b>${money(p.price)}</b><small>/ əd.</small></div>
-        <button class="btn btn-sm" onclick="Cart.add(${p.id})" title="Səbətə əlavə et">🛒 Səbətə</button>
+        <div class="price">${p.old ? `<s>${money(p.old)}</s>` : ""}<b>${money(p.price)}</b><small>${t("per_pc")}</small></div>
+        <button class="btn btn-sm" onclick="Cart.add(${p.id})" title="${t("add_to_cart_t")}">${t("add_to_cart_btn")}</button>
       </div>
     </div>
   </article>`;
@@ -388,7 +299,7 @@ function initHome() {
   };
   $("#byCar").onsubmit = e => {
     e.preventDefault();
-    if (!mk.value || !md.value) return toast("Marka və model seçin");
+    if (!mk.value || !md.value) return toast(t("toast_pick_car"));
     const [w, p, d] = cars[mk.value][md.value];
     location.href = `mehsullar.html?w=${w}&p=${p}&d=${d}`;
   };
@@ -404,7 +315,7 @@ function initHome() {
   pop.innerHTML = rows.map((_, r) => `
     <div class="pop-row">
       <div class="grid" id="popGrid${r}"></div>
-      <button type="button" class="pop-next" data-r="${r}" aria-label="Növbəti">›</button>
+      <button type="button" class="pop-next" data-r="${r}" aria-label="${t("aria_next")}">›</button>
     </div>`).join("");
   const offs = [0, 0];
   const drawRow = r => {
@@ -426,12 +337,12 @@ function initShop() {
   const form = $("#filters");
   fillSizeSelects(form, params);
 
-  const checks = (name, values, labels = null) => values.map(v =>
-    `<label class="chk"><input type="checkbox" name="${name}" value="${v}" ${params.getAll(name).includes(String(v)) ? "checked" : ""}> ${labels ? labels[v] : v}
+  const checks = (name, values, label = v => v) => values.map(v =>
+    `<label class="chk"><input type="checkbox" name="${name}" value="${v}" ${params.getAll(name).includes(String(v)) ? "checked" : ""}> ${label(v)}
       <small>${PRODUCTS.filter(p => p[name === "brand" ? "brand" : name] == v).length}</small></label>`).join("");
   $("#fBrand").innerHTML = checks("brand", uniq(PRODUCTS.map(p => p.brand)));
-  $("#fSeason").innerHTML = checks("season", ["yay", "qış", "universal"], SEASON_LABEL);
-  $("#fType").innerHTML = checks("type", ["minik", "suv", "yuk"], TYPE_LABEL);
+  $("#fSeason").innerHTML = checks("season", ["yay", "qış", "universal"], seasonLabel);
+  $("#fType").innerHTML = checks("type", ["minik", "suv", "yuk"], typeLabel);
   const maxP = Math.max(...PRODUCTS.map(p => p.price));
   const range = $("[name=max]", form);
   range.max = maxP; range.value = params.get("max") || maxP;
@@ -459,7 +370,7 @@ function initShop() {
     if (sort === "name") list.sort((a, b) => (a.brand + a.model).localeCompare(b.brand + b.model));
     $("#count").textContent = list.length;
     $("#grid").innerHTML = list.length ? list.map(productCard).join("")
-      : `<div class="empty">😕 Seçilmiş parametrlərə uyğun təkər tapılmadı.<br><button class="btn" onclick="resetFilters()">Filtrləri sıfırla</button></div>`;
+      : `<div class="empty">${t("shop_empty")}<br><button class="btn" onclick="resetFilters()">${t("f_reset")}</button></div>`;
   }
   window.resetFilters = () => { form.reset(); range.value = maxP; $("#maxOut").textContent = money(maxP); apply(); };
   form.addEventListener("change", apply);
@@ -484,31 +395,28 @@ function initProduct() {
       <h1>${p.model}</h1>
       <div class="pd-size">${sizeStr(p)} · ${p.li}</div>
       <div class="pd-tags">
-        <span class="badge">${seasonIcon(p.season)} ${SEASON_LABEL[p.season]}</span>
-        <span class="badge">🚗 ${TYPE_LABEL[p.type]}</span>
-        <span class="badge ${p.stock ? "green" : ""}">${p.stock ? `Stokda: ${p.stock} əd.` : "Sifarişlə (3-5 gün)"}</span>
+        <span class="badge">${seasonIcon(p.season)} ${seasonLabel(p.season)}</span>
+        <span class="badge">🚗 ${typeLabel(p.type)}</span>
+        <span class="badge ${p.stock ? "green" : ""}">${p.stock ? t("pd_stock", { n: p.stock }) : t("pd_order")}</span>
       </div>
-      <div class="pd-price">${p.old ? `<s>${money(p.old)}</s>` : ""}<b>${money(p.price)}</b> <small>/ 1 ədəd</small></div>
-      <div class="pd-total">1 ədəd: <b id="tot">${money(p.price)}</b></div>
+      <div class="pd-price">${p.old ? `<s>${money(p.old)}</s>` : ""}<b>${money(p.price)}</b> <small>${t("pd_per_one")}</small></div>
+      <div class="pd-total">${t("pd_qty", { n: 1 })}<b id="tot">${money(p.price)}</b></div>
       <div class="pd-buy">
         <div class="qty"><button data-d="-1">−</button><input id="qty" value="1" inputmode="numeric"><button data-d="1">+</button></div>
-        <button class="btn" id="addBtn">🛒 Səbətə at</button>
-        <a class="btn btn-outline" href="https://wa.me/994552221772?text=${encodeURIComponent(`Salam, ${p.brand} ${p.model} ${sizeStr(p)} haqqında məlumat istəyirəm`)}">💬 WhatsApp sifariş</a>
+        <button class="btn" id="addBtn">${t("pd_add")}</button>
+        <a class="btn btn-outline" href="https://wa.me/994552221772?text=${encodeURIComponent(t("pd_wa_msg", { name: `${p.brand} ${p.model} ${sizeStr(p)}` }))}">${t("pd_wa")}</a>
       </div>
       <ul class="pd-perks">
-        <li>✅ Pulsuz quraşdırma və balans (4 ədəd alışda)</li>
-        <li>🚚 Bakı daxili pulsuz çatdırılma</li>
-        <li>💳 0% faizlə 6 ay taksit</li>
-        <li>🛡️ İstehsalçı zəmanəti</li>
+        ${["perk1", "perk2", "perk3", "perk4"].map(k => `<li>${t(k)}</li>`).join("")}
       </ul>
     </div>`;
   $("#specs").innerHTML = [
-    ["Marka", p.brand], ["Model", p.model], ["Eni", p.w + " mm"], ["Profil", p.p + "%"], ["Diametr", "R" + p.d],
-    ["Yük / sürət indeksi", p.li], ["Mövsüm", SEASON_LABEL[p.season]], ["Növ", TYPE_LABEL[p.type]], ["İstehsal ölkəsi", p.origin],
+    [t("sp_brand"), p.brand], [t("sp_model"), p.model], [t("sp_w"), p.w + " mm"], [t("sp_p"), p.p + "%"], [t("sp_d"), "R" + p.d],
+    [t("sp_li"), p.li], [t("sp_season"), seasonLabel(p.season)], [t("sp_type"), typeLabel(p.type)], [t("sp_origin"), t("origin_" + p.origin)],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
 
   const qty = $("#qty");
-  const upd = () => { let v = Math.max(1, parseInt(qty.value) || 1); qty.value = v; $("#tot").textContent = money(v * p.price); $(".pd-total").firstChild.textContent = `${v} ədəd: `; };
+  const upd = () => { let v = Math.max(1, parseInt(qty.value) || 1); qty.value = v; $("#tot").textContent = money(v * p.price); $(".pd-total").firstChild.textContent = t("pd_qty", { n: v }); };
   $$(".qty button").forEach(b => b.onclick = () => { qty.value = (+qty.value || 1) + +b.dataset.d; upd(); });
   qty.oninput = upd;
   $("#addBtn").onclick = () => Cart.add(p.id, +qty.value);
@@ -522,7 +430,7 @@ function initCart() {
   function render() {
     const items = Cart.get().map(i => ({ ...i, p: PRODUCTS.find(p => p.id === i.id) })).filter(i => i.p);
     if (!items.length) {
-      $("#cartWrap").innerHTML = `<div class="empty">🛒 Səbətiniz boşdur.<br><a href="mehsullar.html" class="btn">Təkərlərə bax</a></div>`;
+      $("#cartWrap").innerHTML = `<div class="empty">${t("cart_empty")}<br><a href="mehsullar.html" class="btn">${t("cart_browse")}</a></div>`;
       return;
     }
     const sum = items.reduce((s, i) => s + i.qty * i.p.price, 0);
@@ -533,29 +441,29 @@ function initCart() {
         ${items.map(({ p, qty }) => `
         <div class="cart-row">
           <a href="mehsul.html?id=${p.id}" class="cr-img">${tireImg(p)}</a>
-          <div class="cr-info"><div class="card-brand">${p.brand}</div><b>${p.model}</b><div class="muted">${sizeStr(p)} · ${SEASON_LABEL[p.season]}</div></div>
+          <div class="cr-info"><div class="card-brand">${p.brand}</div><b>${p.model}</b><div class="muted">${sizeStr(p)} · ${seasonLabel(p.season)}</div></div>
           <div class="qty"><button onclick="Cart.set(${p.id},${qty - 1});initCartRender()">−</button><input value="${qty}" readonly><button onclick="Cart.set(${p.id},${qty + 1});initCartRender()">+</button></div>
           <div class="cr-price">${money(p.price * qty)}</div>
-          <button class="cr-del" title="Sil" onclick="Cart.set(${p.id},0);initCartRender()">✕</button>
+          <button class="cr-del" title="${t("cart_del")}" aria-label="${t("cart_del")}" onclick="Cart.set(${p.id},0);initCartRender()">✕</button>
         </div>`).join("")}
       </div>
       <aside class="cart-sum">
-        <h3>Sifariş</h3>
-        <div class="sum-row"><span>Məhsullar</span><span>${money(sum)}</span></div>
-        <div class="sum-row"><span>Çatdırılma</span><span>${delivery ? money(delivery) : "Pulsuz"}</span></div>
-        <div class="sum-row total"><span>Cəmi</span><span>${money(sum + delivery)}</span></div>
+        <h3>${t("cart_order")}</h3>
+        <div class="sum-row"><span>${t("cart_items")}</span><span>${money(sum)}</span></div>
+        <div class="sum-row"><span>${t("cart_delivery")}</span><span>${delivery ? money(delivery) : t("cart_free")}</span></div>
+        <div class="sum-row total"><span>${t("cart_total")}</span><span>${money(sum + delivery)}</span></div>
         <form id="orderForm">
-          <input required placeholder="Ad, soyad">
-          <input required placeholder="Telefon (+994 __ ___ __ __)" type="tel">
-          <input placeholder="Ünvan">
-          <select><option>Nağd ödəniş</option><option>Kartla ödəniş</option><option>Taksitlə (0%)</option></select>
-          <button class="btn btn-block">Sifarişi təsdiqlə</button>
+          <input required placeholder="${t("cart_name_ph")}" aria-label="${t("cart_name_ph")}">
+          <input required placeholder="${t("cart_phone_ph")}" aria-label="${t("phone")}" type="tel">
+          <input placeholder="${t("cart_addr_ph")}" aria-label="${t("cart_addr_ph")}">
+          <select aria-label="${t("cart_order")}"><option>${t("pay_cash")}</option><option>${t("pay_card")}</option><option>${t("pay_inst")}</option></select>
+          <button class="btn btn-block">${t("cart_submit")}</button>
         </form>
       </aside>
     </div>`;
     $("#orderForm").onsubmit = e => {
       e.preventDefault(); Cart.save([]);
-      $("#cartWrap").innerHTML = `<div class="empty">🎉 Sifarişiniz qəbul olundu!<br>Operatorumuz qısa zamanda sizinlə əlaqə saxlayacaq.<br><a href="index.html" class="btn">Ana səhifə</a></div>`;
+      $("#cartWrap").innerHTML = `<div class="empty">${t("order_ok")}<br><a href="index.html" class="btn">${t("nav_home")}</a></div>`;
     };
   }
   window.initCartRender = render;
@@ -571,7 +479,7 @@ function initContact() {
   const select = card => {
     cards.forEach(c => c.classList.toggle("active", c === card));
     const q = card.dataset.map || card.dataset.addr;
-    title.textContent = `${card.dataset.name} — ${card.dataset.addr}`;
+    title.textContent = `${$("b", card).textContent} — ${$(".bc-addr span", card).textContent}`;
     link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     frame.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
   };
@@ -589,7 +497,7 @@ function initContact() {
 
 /* ========== Forma (əlaqə, xidmət) ========== */
 function initForms() {
-  $$("form.demo-form").forEach(f => f.onsubmit = e => { e.preventDefault(); f.reset(); toast("Müraciətiniz göndərildi ✓"); });
+  $$("form.demo-form").forEach(f => f.onsubmit = e => { e.preventDefault(); f.reset(); toast(t("toast_sent")); });
 }
 
 /* ========== Başlat ========== */

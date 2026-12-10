@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tireone.az — Orijinal təkərlərin satışı</title>
+<title data-i18n="title_home">Tireone.az — Orijinal təkərlərin satışı</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="home">
@@ -36,8 +36,8 @@
       <div class="hero-tire"></div>
     </div>
   </div>
-  <button class="sl-arrow sl-prev" aria-label="Əvvəlki">‹</button>
-  <button class="sl-arrow sl-next" aria-label="Növbəti">›</button>
+  <button class="sl-arrow sl-prev" aria-label="Əvvəlki" data-i18n-aria="aria_prev">‹</button>
+  <button class="sl-arrow sl-next" aria-label="Növbəti" data-i18n-aria="aria_next">›</button>
   <div class="dots"></div>
 </section>
 
@@ -50,11 +50,11 @@
       </div>
       <div class="tab-pane active" id="tSize">
         <form id="bySize" action="mehsullar.html" class="finder-row finder-v2-row">
-          <select name="w"></select>
-          <select name="p"></select>
-          <select name="d"></select>
+          <select name="w" data-i18n-aria="opt_w"></select>
+          <select name="p" data-i18n-aria="opt_p"></select>
+          <select name="d" data-i18n-aria="opt_d"></select>
           <input type="hidden" name="season" id="finderSeason" value="">
-          <div class="season-picks" role="group" aria-label="Mövsüm">
+          <div class="season-picks" role="group" aria-label="Mövsüm" data-i18n-aria="aria_season">
             <button type="button" class="sp-btn" data-season="yay"><span class="sp-ic">☀️</span><span data-i18n="season_yay">Yay</span></button>
             <button type="button" class="sp-btn" data-season="qış"><span class="sp-ic">❄️</span><span data-i18n="season_qis">Qış</span></button>
             <button type="button" class="sp-btn" data-season="universal"><span class="sp-ic">🌦️</span><span data-i18n="season_all">4 fəsil</span></button>
@@ -65,8 +65,8 @@
       </div>
       <div class="tab-pane" id="tCar">
         <form id="byCar" class="finder-row three">
-          <select id="carMake"></select>
-          <select id="carModel"><option value="" data-i18n="opt_model">Model</option></select>
+          <select id="carMake" data-i18n-aria="opt_make"></select>
+          <select id="carModel" data-i18n-aria="opt_model"><option value="" data-i18n="opt_model">Model</option></select>
           <button class="btn finder-submit" data-i18n-html="btn_search">axtarış 🔍</button>
         </form>
       </div>
@@ -137,6 +137,7 @@
 </section>
 <div id="footer"></div>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

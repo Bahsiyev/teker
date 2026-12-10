@@ -32,5 +32,3 @@ const PRODUCTS = [
   { id: 30, brand: "Bridgestone", model: "Duravis R660", w: 215, p: 65, d: 16, season: "yay", type: "yuk", price: 225, old: null, li: "109/107T", origin: "Yaponiya", stock: 15, color: "#dc2626" },
 ];
 
-const SEASON_LABEL = { "yay": "Yay", "qış": "Qış", "universal": "Universal" };
-const TYPE_LABEL = { "minik": "Minik", "suv": "SUV / 4x4", "yuk": "Yüngül yük" };
