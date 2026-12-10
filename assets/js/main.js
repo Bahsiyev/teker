@@ -94,6 +94,20 @@ const seasonLabel = s => t(SEASON_KEY[s]);
 const typeLabel = x => t("ty_" + x);
 const brandLogoSVG = b => BRAND_LOGOS[b] || `<span>${b}</span>`;
 
+/* İstehsalçı ölkə bayraqları (SVG; emoji bayraqlar Windows-da görünmür) */
+const FLAGS = {
+  "Türkiyə": `<rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon fill="#fff" points="14.4,10 15.89,9.48 15.92,7.91 16.87,9.16 18.38,8.71 17.48,10 18.38,11.29 16.87,10.84 15.92,12.09 15.89,10.52"/>`,
+  "Fransa": `<rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/>`,
+  "İtaliya": `<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/>`,
+  "Almaniya": `<rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/>`,
+  "Yaponiya": `<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>`,
+  "ABŞ": `<rect width="30" height="20" fill="#fff"/>${[0, 2, 4, 6, 8, 10, 12].map(i => `<rect y="${(i * 20 / 13).toFixed(2)}" width="30" height="1.54" fill="#B22234"/>`).join("")}<rect width="12" height="10.77" fill="#3C3B6E"/>${[2, 6, 10].map(x => [2.2, 5.4, 8.6].map(y => `<circle cx="${x}" cy="${y}" r=".55" fill="#fff"/>`).join("")).join("")}`,
+  "Koreya": `<rect width="30" height="20" fill="#fff"/><path d="M10 10a5 5 0 0 1 10 0z" fill="#CD2E3A"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047A0"/><circle cx="12.5" cy="10" r="2.5" fill="#CD2E3A"/><circle cx="17.5" cy="10" r="2.5" fill="#0047A0"/>${[[6, 4, -56.3], [24, 4, 56.3], [6, 16, 56.3], [24, 16, -56.3]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})" stroke="#000" stroke-width=".7"><path d="M-1.6 -1h3.2M-1.6 0h3.2M-1.6 1h3.2"/></g>`).join("")}`
+};
+const flagSVG = origin => FLAGS[origin]
+  ? `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[origin]}</svg>` : "";
+const originHTML = p => `<span class="origin">${flagSVG(p.origin)}${t("origin_" + p.origin)}</span>`;
+
 /* ========== Səbət (localStorage) ========== */
 const Cart = {
   get() { try { return JSON.parse(localStorage.getItem("teker_cart")) || []; } catch { return []; } },
@@ -243,6 +257,7 @@ function productCard(p) {
       <div class="card-brand">${p.brand}</div>
       <a href="mehsul.html?id=${p.id}" class="card-title">${p.model}</a>
       <div class="card-size">${sizeStr(p)} <small>${p.li}</small></div>
+      <div class="card-origin" title="${t("sp_origin")}">${originHTML(p)}</div>
       <div class="card-meta">
         <span>${typeLabel(p.type)}</span>
         <span class="${p.stock ? "in" : "out"}">${p.stock ? t("in_stock") : t("on_order")}</span>
@@ -441,7 +456,7 @@ function initProduct() {
     </div>`;
   $("#specs").innerHTML = [
     [t("sp_brand"), p.brand], [t("sp_model"), p.model], [t("sp_w"), p.w + " mm"], [t("sp_p"), p.p + "%"], [t("sp_d"), "R" + p.d],
-    [t("sp_li"), p.li], [t("sp_season"), seasonLabel(p.season)], [t("sp_type"), typeLabel(p.type)], [t("sp_origin"), t("origin_" + p.origin)],
+    [t("sp_li"), p.li], [t("sp_season"), seasonLabel(p.season)], [t("sp_type"), typeLabel(p.type)], [t("sp_origin"), originHTML(p)],
   ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
 
   const qty = $("#qty");
