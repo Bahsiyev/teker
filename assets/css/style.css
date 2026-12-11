@@ -228,7 +228,33 @@ select:focus,input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 .deals .link-more{background:#fff;border:1px solid #fbd5d0;padding:8px 14px;border-radius:20px;font-size:14px;white-space:nowrap}
 .deals .link-more:hover{background:var(--red);color:#fff;border-color:var(--red);opacity:1}
 /* Oxlar yazını örtməsin: şəkil hissəsinin ortasında dursun */
-.pop-prev,.pop-next{top:118px}
+.pop-row .pop-prev,.pop-row .pop-next{top:118px}
+
+/* Ana səhifənin orta hissəsi: zolaqlarla ritm */
+.brands-section{position:relative;background:linear-gradient(180deg,var(--bg) 0%,#eef1f6 100%);overflow:hidden}
+.brands-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(15,17,21,.07) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%);pointer-events:none}
+.brands-section>.container{position:relative}
+.brands-section .brand-chip{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+
+.adv-band{position:relative;color:#fff;overflow:hidden;background:
+  radial-gradient(700px 320px at 12% 0%,rgba(227,6,19,.28),transparent 65%),
+  radial-gradient(600px 300px at 92% 100%,rgba(227,6,19,.18),transparent 65%),
+  linear-gradient(135deg,#0f1115,#1b1f27)}
+.adv-band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.3px);background-size:24px 24px;pointer-events:none}
+.adv-band>.container{position:relative}
+.adv-band .section-head h2{color:#fff}
+.adv-band .feature-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);color:#fff;box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.adv-band .feature-card p{color:#a3acba}
+.adv-band .fc-ic{background:rgba(227,6,19,.16);color:#ff4d57;box-shadow:inset 0 0 0 1px rgba(255,77,87,.25)}
+.adv-band .feature-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,77,87,.35);box-shadow:0 22px 44px -20px rgba(227,6,19,.55)}
+.adv-band .feature-card:hover .fc-ic{background:var(--red);color:#fff}
+
+.cats-band{position:relative;background:
+  radial-gradient(420px 220px at 18% 70%,rgba(245,158,11,.13),transparent 70%),
+  radial-gradient(420px 220px at 50% 30%,rgba(14,165,233,.11),transparent 70%),
+  radial-gradient(420px 220px at 84% 70%,rgba(227,6,19,.10),transparent 70%),
+  #fff}
+.cats-band .cat{box-shadow:0 14px 30px -16px rgba(16,24,40,.35)}
 
 /* Promo */
 .promo{background:radial-gradient(circle at 90% 20%,rgba(255,255,255,.14),transparent 40%),linear-gradient(110deg,var(--red),#7f1d1d);color:#fff;border-radius:20px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
