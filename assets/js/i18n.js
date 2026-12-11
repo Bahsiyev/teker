@@ -4,7 +4,7 @@ const LANG = localStorage.getItem("tireone_lang") || "az";
 const I18N = {
   az: {
     addr: "📍 Bakı, Səbail rayonu, Badamdar şossesi 111",
-    hours: "🕘 B.e – Ş: 09:00 – 19:00",
+    hours: "🕘 B.e – Ş: 08:00 – 21:30",
     search_ph: "Marka, model və ya ölçü (məs. 205/55 R16)",
     nav_home: "Ana səhifə", nav_shop: "Təkərlər", nav_suv: "SUV təkərləri", nav_winter: "Qış təkərləri", nav_services: "Xidmətlər", nav_contact: "Əlaqə",
     f_about: "Azərbaycanda orijinal təkərlərin rəsmi satışı, quraşdırılması və balansı. Bütün təkərlərə zəmanət.",
@@ -81,7 +81,7 @@ const I18N = {
   },
   ru: {
     addr: "📍 Баку, Сабаильский район, Бадамдарское шоссе 111",
-    hours: "🕘 Пн – Сб: 09:00 – 19:00",
+    hours: "🕘 Пн – Сб: 08:00 – 21:30",
     search_ph: "Бренд, модель или размер (напр. 205/55 R16)",
     nav_home: "Главная", nav_shop: "Шины", nav_suv: "Шины SUV", nav_winter: "Зимние шины", nav_services: "Услуги", nav_contact: "Контакты",
     f_about: "Официальная продажа, установка и балансировка оригинальных шин в Азербайджане. Гарантия на все шины.",
@@ -151,7 +151,7 @@ const I18N = {
   },
   en: {
     addr: "📍 Baku, Sabail district, Badamdar highway 111",
-    hours: "🕘 Mon – Sat: 09:00 – 19:00",
+    hours: "🕘 Mon – Sat: 08:00 – 21:30",
     search_ph: "Brand, model or size (e.g. 205/55 R16)",
     nav_home: "Home", nav_shop: "Tires", nav_suv: "SUV Tires", nav_winter: "Winter Tires", nav_services: "Services", nav_contact: "Contact",
     f_about: "Official sales, mounting and balancing of original tires in Azerbaijan. Full warranty on all tires.",

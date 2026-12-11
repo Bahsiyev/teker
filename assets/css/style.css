@@ -75,11 +75,11 @@ button,input,select,textarea{font:inherit}
 .slide::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 50%,rgba(227,6,19,.35),transparent 55%),linear-gradient(120deg,#0f1115 40%,#262a33)}
 .slide.s2::before{background:radial-gradient(circle at 75% 50%,rgba(14,165,233,.35),transparent 55%),linear-gradient(120deg,#0b1220 40%,#1e293b)}
 .slide.s3::before{background:radial-gradient(circle at 75% 50%,rgba(245,158,11,.35),transparent 55%),linear-gradient(120deg,#161106 40%,#2b2415)}
-.slide-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:60px 20px;color:#fff;width:100%}
+.slide-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:44px 20px 114px;min-height:520px;color:#fff;width:100%}
 .slide .kicker{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:18px}
 .slide h1{font-size:50px;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
 .slide p{color:#cbd5e1;font-size:18px;margin-bottom:26px;max-width:520px}
-.hero-tire{width:340px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.hero-tire{width:340px;justify-self:center;align-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
 .hero-tire img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;border:3px solid rgba(255,255,255,.14)}
 .sl-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
 .sl-arrow:hover{background:var(--red)}
@@ -374,7 +374,7 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
   .finder-v2-row .season-picks{grid-column:1/-1;justify-content:flex-start}
   .finder-row .btn{grid-column:1/-1}
   .slide h1{font-size:38px}
-  .hero-tire{width:260px}
+  .hero-tire{width:280px}
   .contact-quick{grid-template-columns:repeat(2,1fr)}
   .brand-slider{--per:4}
   .contact-main{grid-template-columns:1fr}
@@ -388,7 +388,7 @@ a.cq-card:hover{border-color:var(--red);transform:translateY(-3px)}
   .nav{display:none}
   .nav.open{display:block}
   .nav-in{flex-direction:column}
-  .slide-in{grid-template-columns:1fr;text-align:center;padding-bottom:110px}
+  .slide-in{grid-template-columns:1fr;text-align:center;min-height:0;padding:50px 20px 110px}
   .slide p{margin-inline:auto}
   .hero-tire{display:none}
   .sl-arrow{display:none}
