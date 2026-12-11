@@ -247,7 +247,7 @@ function startClock() {
 function productCard(p) {
   const disc = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
   return `
-  <article class="card">
+  <article class="card card-${p.season === "qış" ? "winter" : p.season === "yay" ? "summer" : "all"}">
     <div class="card-badges">
       ${disc ? `<span class="badge red">-${disc}%</span>` : ""}
       <span class="badge season-${p.season === "qış" ? "winter" : p.season === "yay" ? "summer" : "all"}">${seasonIcon(p.season)} ${seasonLabel(p.season)}</span>
@@ -263,7 +263,7 @@ function productCard(p) {
         <span class="${p.stock ? "in" : "out"}">${p.stock ? t("in_stock") : t("on_order")}</span>
       </div>
       <div class="card-foot">
-        <div class="price">${p.old ? `<s>${money(p.old)}</s>` : ""}<b>${money(p.price)}</b><small>${t("per_pc")}</small></div>
+        <div class="price${p.old ? " has-old" : ""}">${p.old ? `<s>${money(p.old)}</s>` : ""}<b>${money(p.price)}</b><small>${t("per_pc")}</small>${p.old ? `<em class="save">${t("save_amt", { n: money(p.old - p.price) })}</em>` : ""}</div>
         <button class="btn btn-sm" onclick="Cart.add(${p.id})" title="${t("add_to_cart_t")}">${t("add_to_cart_btn")}</button>
       </div>
     </div>
