@@ -269,7 +269,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0
 
 /* Shop */
 .shop{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:30px 0 60px}
-.sidebar{background:#fff;border-radius:var(--radius);padding:20px;align-self:start;position:sticky;top:140px;border:1px solid var(--line)}
+.sidebar{background:#fff;border-radius:var(--radius);padding:20px;align-self:start;border:1px solid var(--line)}
 .f-group{padding:14px 0;border-bottom:1px solid var(--line)}
 .f-group:last-child{border:0}
 .f-group h4{font-size:15px;margin-bottom:10px}
