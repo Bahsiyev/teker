@@ -5,26 +5,52 @@ const money = n => n.toLocaleString("az-AZ") + " ₼";
 const sizeStr = p => `${p.w}/${p.p} R${p.d}`;
 const uniq = arr => [...new Set(arr)].sort((a, b) => (a > b ? 1 : -1));
 
-/* Təkər şəkli (SVG) — real şəkil əvəzinə */
+/* Loqo təkəri (SVG): protektor, yan divar, legir disk, əyləc.
+   Təkər və disk fırlanır; işıq parıltısı və əyləc supportu yerində qalır — real görünüş üçün. */
+let tireSvgN = 0;
 function tireSVG(accent = "#e30613") {
-  let treads = "";
-  for (let i = 0; i < 36; i++) {
-    treads += `<rect x="97" y="6" width="6" height="16" rx="2" fill="#2a2a2a" transform="rotate(${i * 10} 100 100)"/>`;
-  }
-  let spokes = "";
-  for (let i = 0; i < 5; i++) {
-    spokes += `<path d="M100 100 L92 52 Q100 46 108 52 Z" fill="#9ca3af" transform="rotate(${i * 72} 100 100)"/>`;
-  }
+  const id = "ts" + (++tireSvgN);
+  const rot = (n, step, fn) => Array.from({ length: n }, (_, i) => fn(i * step)).join("");
+  // Protektor blokları: iki sıra, növbəli (real protektor naxışı kimi)
+  const treads = rot(32, 11.25, a => `<path d="M96 4h8l-1 11h-6z" fill="#262626" transform="rotate(${a} 100 100)"/>`)
+    + rot(32, 11.25, a => `<path d="M97.5 17h5l-.5 6h-4z" fill="#1f1f1f" transform="rotate(${a + 5.6} 100 100)"/>`);
+  // Disk: 5 cüt (10) nazik qol
+  const spoke = `<path d="M96.6 84 L93 41 Q95.4 37.6 98.4 38.4 L99.4 84 Z" fill="url(#${id}m)" stroke="#5b6270" stroke-width=".6"/>`
+    + `<path d="M103.4 84 L107 41 Q104.6 37.6 101.6 38.4 L100.6 84 Z" fill="url(#${id}m2)" stroke="#5b6270" stroke-width=".6"/>`;
+  const spokes = rot(5, 72, a => `<g transform="rotate(${a} 100 100)">${spoke}</g>`);
+  const disc = rot(24, 15, a => `<circle cx="100" cy="47" r="1.6" fill="#3a3f47" transform="rotate(${a} 100 100)"/>`);
+  const nuts = rot(5, 72, a => `<g transform="rotate(${a + 36} 100 100)"><circle cx="100" cy="88" r="3.4" fill="#cfd5dd" stroke="#6b7280" stroke-width=".8"/><circle cx="100" cy="88" r="1.3" fill="#7b8390"/></g>`);
   return `<svg viewBox="0 0 200 200" class="tire-svg" aria-hidden="true">
-    <circle cx="100" cy="100" r="96" fill="#111"/>
-    ${treads}
-    <circle cx="100" cy="100" r="74" fill="#1c1c1c"/>
-    <circle cx="100" cy="100" r="70" fill="none" stroke="${accent}" stroke-width="2" opacity=".8"/>
-    <circle cx="100" cy="100" r="56" fill="#d1d5db"/>
-    <circle cx="100" cy="100" r="50" fill="#6b7280"/>
-    ${spokes}
-    <circle cx="100" cy="100" r="14" fill="#374151"/>
-    <circle cx="100" cy="100" r="6" fill="${accent}"/>
+    <defs>
+      <radialGradient id="${id}r" cx="50%" cy="50%" r="50%"><stop offset="72%" stop-color="#0b0b0b"/><stop offset="86%" stop-color="#2b2b2b"/><stop offset="100%" stop-color="#0d0d0d"/></radialGradient>
+      <radialGradient id="${id}sw" cx="50%" cy="50%" r="50%"><stop offset="78%" stop-color="#151515"/><stop offset="92%" stop-color="#2e2e2e"/><stop offset="100%" stop-color="#121212"/></radialGradient>
+      <linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#b8bec7"/><stop offset="1" stop-color="#8a919c"/></linearGradient>
+      <linearGradient id="${id}m2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe3e8"/><stop offset=".6" stop-color="#9aa1ab"/><stop offset="1" stop-color="#737a85"/></linearGradient>
+      <radialGradient id="${id}d" cx="50%" cy="50%" r="50%"><stop offset="40%" stop-color="#6b7079"/><stop offset="80%" stop-color="#4a4f57"/><stop offset="100%" stop-color="#2f3339"/></radialGradient>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g class="wheel">
+      <circle cx="100" cy="100" r="98" fill="url(#${id}r)"/>
+      ${treads}
+      <circle cx="100" cy="100" r="76" fill="url(#${id}sw)"/>
+      <circle cx="100" cy="100" r="71" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+      <circle cx="100" cy="100" r="66" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".85"/>
+      <circle cx="100" cy="100" r="63" fill="#c9ced6"/>
+      <circle cx="100" cy="100" r="60" fill="#8d949e"/>
+      <circle cx="100" cy="100" r="57.5" fill="#1d2025"/>
+      <circle cx="100" cy="100" r="54" fill="url(#${id}d)"/>
+      ${disc}
+      <circle cx="100" cy="100" r="30" fill="#2a2e34"/>
+    </g>
+    <path d="M139 62 A54 54 0 0 1 152 92 L141 94 A43 43 0 0 0 131 70 Z" fill="${accent}" stroke="#7f0d14" stroke-width="1.2"/>
+    <g class="wheel">
+      ${spokes}
+      <circle cx="100" cy="100" r="17" fill="#d7dce3" stroke="#6b7280" stroke-width="1"/>
+      ${nuts}
+      <circle cx="100" cy="100" r="8" fill="#111"/>
+      <circle cx="100" cy="100" r="5.5" fill="${accent}"/>
+    </g>
+    <ellipse cx="88" cy="58" rx="62" ry="40" fill="url(#${id}g)" transform="rotate(-20 100 100)" pointer-events="none"/>
   </svg>`;
 }
 
