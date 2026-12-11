@@ -135,8 +135,9 @@ function renderLayout() {
   const nav = [
     ["index.html", t("nav_home"), "home"],
     ["mehsullar.html", t("nav_shop"), "shop"],
-    ["mehsullar.html?type=suv", t("nav_suv"), ""],
+    ["mehsullar.html?season=yay", t("nav_summer"), ""],
     ["mehsullar.html?season=qış", t("nav_winter"), ""],
+    ["mehsullar.html?type=suv", t("nav_suv"), ""],
     ["xidmetler.html", t("nav_services"), "services"],
     ["elaqe.html", t("nav_contact"), "contact"],
   ];
